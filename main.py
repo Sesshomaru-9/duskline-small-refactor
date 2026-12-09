@@ -32,7 +32,14 @@ def main() -> None:
         with open(path, "w", encoding="utf-8") as f:
             f.write(line + "\n")
     except OSError:
-        # Never crash if the output directory cannot be written.
+        # Never crash if the output directory cannot be written: fall back
+        # to the system temp directory and say so on stderr.
+        import sys
+
+        print(
+            f"warning: cannot write {path}, falling back to temp dir",
+            file=sys.stderr,
+        )
         fallback = os.path.join(tempfile.gettempdir(), "entry.txt")
         with open(fallback, "w", encoding="utf-8") as f:
             f.write(line + "\n")
